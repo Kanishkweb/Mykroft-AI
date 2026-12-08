@@ -3,6 +3,8 @@ dotenv.config();
 import express from "express";
 import Groq from "groq-sdk";
 import { addMessage, getContext } from "../helper/conversationMemory.js";
+import { detectIntent } from "../utils/intentDetector.js";
+import { handleIntent } from "../utils/intentHandler.js";
 console.log(process.env.GROQ_API_KEY);
 const router = express.Router();
 
@@ -21,6 +23,18 @@ router.post("/chat", async (req, res) => {
         .status(400)
         .json({ error: "Message and sessionId is required" });
     }
+    // detect user intend ----------------------------------------------
+    const intent = detectIntent(message);
+    // if this is a sensor related query handle directly
+    const intentResponse = await handleIntent(intent);
+    if(intentResponse){
+      // add to memory;
+      addMessage(sessionId,"user",message);
+      addMessage(sessionId,"assistant",intentResponse);
+
+      return res.status(200).send(intentResponse);
+    }
+    // otherwise fallback to the current ai call; ---------------------
 
     // add user message to memory
     addMessage(sessionId, "user", message);

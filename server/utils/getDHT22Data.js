@@ -1,5 +1,5 @@
 import axios from "axios";
-const ESP32_IP = "http://10.183.149.119/data"; // Change if needed
+const ESP32_IP = "http://10.118.88.119/data"; // Change if needed
 
 async function getDHT22Data() {
   try {

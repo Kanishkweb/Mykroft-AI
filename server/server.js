@@ -25,6 +25,7 @@ async function runSensorCheck() {
 
 runSensorCheck();
 
+
 app.use("/api/wake", wakeRoute);
 app.use("/api/stt", sttRoute);
 app.use("/api/kannu", aiRoutes);
